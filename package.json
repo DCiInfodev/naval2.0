@@ -1,0 +1,52 @@
+{
+  "name": "batalha-naval",
+  "version": "2.0.0",
+  "description": "Batalha Naval — jogo completo em Vanilla JS",
+  "author": "Batalha Naval",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64",
+    "build-portable": "electron-builder --win portable --x64",
+    "rebuild": "electron-packager . BatalhaNaval --platform=win32 --arch=x64 --out=dist --overwrite --asar --ignore=node_modules --ignore=dist --ignore=INSTALAR_IMAGENS.md && powershell Compress-Archive -Path dist\\BatalhaNaval-win32-x64 -DestinationPath dist\\BatalhaNaval.zip -Force && echo PRONTO: dist/BatalhaNaval.zip"
+  },
+  "build": {
+    "appId": "br.com.batalha-naval",
+    "productName": "Batalha Naval",
+    "copyright": "© 2025 Batalha Naval",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "sign": null,
+      "signingHashAlgorithms": null,
+      "verifyUpdateCodeSignature": false
+    },
+    "portable": {
+      "artifactName": "BatalhaNaval.exe"
+    },
+    "files": [
+      "nav01.html",
+      "main.js",
+      "preload.js",
+      "FiguraFundo*",
+      "FiguraLogo*"
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
+    "electron-packager": "^17.1.2"
+  },
+  "allowScripts": {
+    "electron@31.7.7": true
+  }
+}
